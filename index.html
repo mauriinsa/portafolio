@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mauri Insa | BI & Reporting</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --accent: #22d3ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            padding: 8rem 0 5rem;
+            text-align: center;
+            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+        }
+
+        .badge {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--accent);
+            padding: 0.5rem 1.2rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin: 1.5rem 0;
+            color: var(--text-main);
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .hero-text {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            margin-top: 4rem;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .timeline-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            border-color: var(--primary);
+        }
+
+        .timeline-item.active {
+            border-color: var(--primary);
+        }
+
+        .timeline-item-header {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            width: 100%;
+            padding: 1.8rem 2rem;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timeline-item-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .timeline-item-header::after {
+            content: '+';
+            font-size: 2rem;
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item.active .timeline-item-header::after {
+            transform: rotate(45deg);
+        }
+
+        .timeline-item-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+        }
+
+        .timeline-item.active .timeline-item-body {
+            max-height: 1000px;
+            /* Enough height to show content */
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        .timeline-item-body p {
+            padding: 0 2rem 1.8rem;
+            color: var(--text-dim);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        .card a:hover {
+            color: var(--accent);
+        }
+
+        footer {
+            padding: 4rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-top: 6rem;
+        }
+
+        /* --- Animación Scroll --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 6rem 0 4rem;
+            }
+
+            .hero-text {
+                font-size: 1.1rem;
+            }
+
+            a.button {
+                padding: 1.5rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <span class="badge">Reporting</span>
+            <h1>Mauricio Insaurralde</h1>
+            <p class="hero-text">Experiencia en análisis de datos, elaboración de informes y soporte analítico
+                para la toma de decisiones. A continuación se detallan mis principales áreas
+                de trabajo, con ejemplos prácticos.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="timeline reveal">
+            <div class="timeline-item">
+                <button class="timeline-item-header">
+                    <h3> Informes & KPIs</h3>
+                </button>
+                <div class="timeline-item-body">
+                    <p>Elaboración de informes operativos y de gestión orientados a la toma de decisiones.
+                        Definición y seguimiento de KPIs clave, análisis de desvíos y propuestas de mejora
+                        basadas en datos reales del negocio.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <button class="timeline-item-header">
+                    <h3> Limpieza de Datos</h3>
+                </button>
+                <div class="timeline-item-body">
+                    <p>Limpieza y validación de datos provenientes de múltiples fuentes.
+                        Normalización de información, detección de inconsistencias y preparación de datos
+                        para su uso en reportes y procesos operativos.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <button class="timeline-item-header">
+                    <h3> Bases de Datos</h3>
+                </button>
+                <div class="timeline-item-body">
+                    <p>Gestión y mantenimiento de bases de datos operativas.
+                        Organización de la información, control de calidad de datos y soporte a equipos
+                        que utilizan estas fuentes para reportes y seguimiento.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <button class="timeline-item-header">
+                    <h3> Automatizaciones</h3>
+                </button>
+                <div class="timeline-item-body">
+                    <p>Automatización de reportes y procesos administrativos para reducir tareas manuales.
+                        Optimización de tiempos, disminución de errores y mejora en la eficiencia operativa
+                        mediante herramientas como VBA en Excel y scripts.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <button class="timeline-item-header">
+                    <h3> Soporte</h3>
+                </button>
+                <div class="timeline-item-body">
+                    <p>Soporte analítico a supervisores y líderes en la interpretación y modificación de datos e
+                        informes.
+                        Acompañamiento en el uso de reportes, resolución de dudas y análisis puntual
+                        según necesidades operativas.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <button class="timeline-item-header">
+                    <h3> Indicadores</h3>
+                </button>
+                <div class="timeline-item-body">
+                    <p>Seguimiento continuo de indicadores de calidad, productividad y desempeño.
+                        Monitoreo de tendencias, detección temprana de desvíos y generación de alertas
+                        para la toma de acciones correctivas.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="container reveal" style="padding: 6rem 0;">
+        <h1 style="text-align: center; font-size: clamp(1.8rem, 5vw, 2.2rem); margin-bottom: 3rem;">Proyectos</h1>
+        <div class="grid">
+            <div class="card">
+                <h3>Análisis de Calidad Híbrido</h3>
+                <p>Proyecto orientado a la mejora del control de calidad mediante un enfoque híbrido que combina
+                    análisis humano y apoyo de inteligencia artificial.
+                    El objetivo es optimizar la detección de desvíos, estandarizar criterios de evaluación y generar
+                    información accionable para la toma de decisiones, manteniendo siempre la supervisión y el criterio
+                    del analista.</p>
+                <a href="inteligencia_artificial_calidad.html">Ver más...</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Portafolio · Mauricio Insaurralde</p>
+    </footer>
+
+    <script>
+        // Animación de aparición al hacer scroll
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => scrollObserver.observe(el));
+
+        const timelineItems = document.querySelectorAll('.timeline-item');
+
+        timelineItems.forEach(item => {
+            const header = item.querySelector('.timeline-item-header');
+            header.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+
+                timelineItems.forEach(i => i.classList.remove('active'));
+
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
